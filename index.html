@@ -7,244 +7,309 @@
 <meta name="description" content="個人で作っている iPhone アプリ。ネオンコロニー、おうさまにょろ、ポイポイ断捨離、まとめ録音、みんなでおにごっこ、コアラの森。">
 <meta property="og:title" content="appguruguru｜少しだけ気持ちが軽くなる、小さなゲームと道具">
 <meta property="og:description" content="個人で作っている iPhone アプリの紹介ページです。">
-<meta property="og:image" content="https://yiu35321.github.io/assets/apps/neon/s1.jpg">
+<meta property="og:image" content="https://yiu35321.github.io/assets/v/neon/s3.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06060c">
 <style>
-:root{--bg:#07070f;--ink:#f4f3ff;--sub:#a9a7c4;--line:rgba(255,255,255,.08)}
+:root{--bg:#06060c;--ink:#f3f2fb;--sub:#9d9bb5;--line:rgba(255,255,255,.07);--card:rgba(255,255,255,.035)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased;font-feature-settings:"palt"}
 a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
+img,video{display:block;max-width:100%}
+.wrap{width:min(1160px,90vw);margin:0 auto}
 
-/* ---------- 背景：オーロラと星 ---------- */
-.sky{position:fixed;inset:0;z-index:-2;overflow:hidden}
-.blob{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.35;animation:float 22s ease-in-out infinite alternate}
-.b1{background:#6b4dff;top:-20vmax;left:-15vmax}
-.b2{background:#00d4ff;bottom:-25vmax;right:-20vmax;animation-delay:-7s}
-.b3{background:#ff4fa3;top:30%;left:45%;width:40vmax;height:40vmax;opacity:.22;animation-delay:-13s}
-@keyframes float{to{transform:translate(8vmax,-6vmax) scale(1.15)}}
-.stars{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:
- radial-gradient(1.5px 1.5px at 20% 30%,#fff9,transparent 60%),radial-gradient(1px 1px at 70% 15%,#fff8,transparent 60%),
- radial-gradient(1.2px 1.2px at 40% 80%,#fff7,transparent 60%),radial-gradient(1px 1px at 85% 60%,#fff9,transparent 60%),
- radial-gradient(1.5px 1.5px at 10% 70%,#fff6,transparent 60%),radial-gradient(1px 1px at 55% 45%,#fff8,transparent 60%);
- background-size:600px 600px;animation:twinkle 6s ease-in-out infinite alternate}
-@keyframes twinkle{from{opacity:.4}to{opacity:1}}
+/* 背景 */
+.sky{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(110px);opacity:.28;animation:float 26s ease-in-out infinite alternate}
+.b1{width:55vmax;height:55vmax;background:#5b3dff;top:-22vmax;left:-18vmax}
+.b2{width:50vmax;height:50vmax;background:#00bcd4;bottom:-24vmax;right:-18vmax;animation-delay:-9s}
+.b3{width:34vmax;height:34vmax;background:#ff3d8b;top:40%;left:55%;opacity:.16;animation-delay:-15s}
+@keyframes float{to{transform:translate(7vmax,-5vmax) scale(1.12)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* ---------- 共通 ---------- */
-.wrap{width:min(1120px,92vw);margin:0 auto}
-.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.reveal.on{opacity:1;transform:none}
-.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+/* 出てくる動き */
+.rv{opacity:0;transform:translateY(36px);transition:opacity 1s cubic-bezier(.16,.84,.24,1),transform 1s cubic-bezier(.16,.84,.24,1)}
+.rv.on{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
 
-/* ---------- ヘッダー ---------- */
-header{position:fixed;top:0;left:0;right:0;z-index:20;padding:14px 0;transition:background .3s,backdrop-filter .3s}
-header.solid{background:rgba(7,7,15,.65);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between}
-.logo{font-weight:800;letter-spacing:.04em;font-size:18px;display:flex;align-items:center;gap:8px}
-.logo i{width:22px;height:22px;border-radius:7px;background:conic-gradient(from 0deg,#6b4dff,#00d4ff,#ff4fa3,#ffb800,#6b4dff);animation:spin 6s linear infinite}
+/* ヘッダー */
+header{position:fixed;inset:0 0 auto;z-index:30;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+header.solid{background:rgba(6,6,12,.7);backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px);border-color:var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em}
+.logo i{width:24px;height:24px;border-radius:8px;background:conic-gradient(#6b4dff,#00d4ff,#ff4fa3,#ffb800,#6b4dff);animation:spin 8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-nav a{font-size:14px;color:var(--sub);margin-left:22px;transition:color .2s}
-nav a:hover{color:#fff}
+nav{display:flex;gap:6px}
+nav a{font-size:13px;color:var(--sub);padding:8px 14px;border-radius:999px;transition:all .25s}
+nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
 
-/* ---------- ヒーロー ---------- */
-.hero{min-height:100svh;display:grid;place-items:center;text-align:center;position:relative;padding:120px 0 80px}
-.hero h1{font-size:clamp(34px,6.4vw,76px);line-height:1.25;font-weight:800;letter-spacing:.02em}
-.hero h1 em{font-style:normal;display:inline-block}
-.hero h1 span{display:inline-block;background:linear-gradient(90deg,#b9a8ff,#6ef0ff,#ff8fcb,#ffd36e,#b9a8ff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite}
+/* ヒーロー */
+.hero{min-height:100svh;display:flex;align-items:center;padding:110px 0 60px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.25em;color:var(--sub);text-transform:uppercase}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--sub)}
+.hero h1{font-size:clamp(32px,4.4vw,60px);line-height:1.22;font-weight:800;letter-spacing:.01em;margin:22px 0 26px}
+.hero h1 em{font-style:normal;display:inline-block;white-space:nowrap}
+.hero h1 .grad{white-space:nowrap}
+.grad{background:linear-gradient(90deg,#c3b5ff,#7ef1ff,#ff9ed1,#ffd873,#c3b5ff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 10s linear infinite}
 @keyframes flow{to{background-position:300% 0}}
-.hero p{color:var(--sub);font-size:clamp(15px,1.8vw,19px);margin-top:22px}
-.orbit{position:relative;width:min(480px,84vw);aspect-ratio:1;margin:46px auto 0}
-.orbit .ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(255,255,255,.12);animation:spin 60s linear infinite}
-.orbit .core{position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff22,#6b4dff33 40%,transparent 70%);display:grid;place-items:center;font-size:14px;color:var(--sub)}
-.orbit .core b{display:block;font-size:clamp(26px,4vw,40px);color:#fff}
-.planet{position:absolute;left:50%;top:50%;width:18%;aspect-ratio:1;margin:-9% 0 0 -9%;animation:orbit 36s linear infinite}
-.planet img{width:100%;border-radius:24%;box-shadow:0 10px 40px rgba(0,0,0,.5);animation:counter 36s linear infinite;transition:transform .3s}
-.planet:hover img{transform:scale(1.15)}
-@keyframes orbit{from{transform:rotate(var(--a)) translateX(calc(min(480px,84vw)/2.15)) }to{transform:rotate(calc(var(--a) + 360deg)) translateX(calc(min(480px,84vw)/2.15))}}
-@keyframes counter{from{transform:rotate(calc(-1 * var(--a)))}to{transform:rotate(calc(-1 * var(--a) - 360deg))}}
-.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--sub);letter-spacing:.2em}
-.scroll::after{content:"";display:block;width:1px;height:38px;margin:10px auto 0;background:linear-gradient(#fff,transparent);animation:drop 1.8s ease-in-out infinite}
+.hero p{color:var(--sub);font-size:clamp(15px,1.5vw,17px);max-width:30em}
+.stats{display:flex;gap:34px;margin-top:38px}
+.stats b{display:block;font-size:30px;line-height:1.1}
+.stats span{font-size:12px;color:var(--sub);letter-spacing:.1em}
+.reel{position:relative;height:min(620px,70vh)}
+.reel .v{position:absolute;border-radius:26px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);background:#000;will-change:transform}
+.reel video{width:100%;height:100%;object-fit:cover}
+.r1{width:42%;aspect-ratio:886/1920;left:6%;top:4%;transform:rotate(-6deg);animation:bob 9s ease-in-out infinite}
+.r2{width:42%;aspect-ratio:720/1564;right:2%;top:14%;transform:rotate(5deg);animation:bob 10s ease-in-out infinite -4s}
+.r3{width:62%;aspect-ratio:1920/886;left:18%;bottom:0;transform:rotate(-2deg);animation:bob 11s ease-in-out infinite -2s;z-index:2}
+@keyframes bob{50%{translate:0 -14px}}
+.scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;color:var(--sub)}
+.scroll::after{content:"";display:block;width:1px;height:40px;margin:10px auto 0;background:linear-gradient(#fff,transparent);animation:drop 2s ease-in-out infinite}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-/* ---------- 流れるスクショ ---------- */
-.marquee{overflow:hidden;padding:20px 0 70px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.track{display:flex;gap:18px;width:max-content;animation:slide 60s linear infinite}
-.track img{height:300px;width:auto;border-radius:22px;border:1px solid var(--line)}
-@keyframes slide{to{transform:translateX(-50%)}}
+/* アプリの目次 */
+.index{padding:30px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.chip{display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;transition:all .3s}
+.chip img{width:34px;height:34px;border-radius:10px}
+.chip:hover{border-color:var(--c);transform:translateY(-3px);box-shadow:0 10px 30px -12px var(--c)}
+.chip small{font-size:10px;color:var(--sub);letter-spacing:.1em;margin-left:2px}
 
-/* ---------- アプリ ---------- */
-.apps h2,.soon h2{font-size:clamp(26px,3.6vw,40px);text-align:center;margin-bottom:10px}
-.lead{text-align:center;color:var(--sub);margin-bottom:60px}
-.app{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:70px 0;border-top:1px solid var(--line)}
-.app:nth-of-type(even) .phone-area{order:-1}
-.tag{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--sub);letter-spacing:.05em}
-.tag img{width:52px;height:52px;border-radius:14px}
-.app h3{font-size:clamp(26px,3.4vw,40px);line-height:1.3;margin:16px 0 6px}
-.msg{font-size:clamp(18px,2.2vw,24px);font-weight:700;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:22px}
-.points{list-style:none;display:grid;gap:12px;margin-bottom:30px}
-.points li{padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:15px;position:relative;padding-left:44px}
-.points li::before{content:"";position:absolute;left:18px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 0 14px var(--c1)}
-.cta{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:700;background:linear-gradient(135deg,var(--c1),var(--c2));color:#0b0b14;box-shadow:0 10px 30px -8px var(--c1);transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden}
-.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-100%);animation:shine 3.6s ease-in-out infinite}
-@keyframes shine{60%,100%{transform:translateX(100%)}}
-.cta:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 40px -8px var(--c1)}
+/* アプリの章 */
+.sec-title{text-align:center;padding:110px 0 20px}
+.sec-title h2{font-size:clamp(28px,3.8vw,44px);letter-spacing:.02em}
+.sec-title p{color:var(--sub);margin-top:8px}
+.app{padding:90px 0;position:relative}
+.app::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at var(--gx,75%) 40%,color-mix(in srgb,var(--c1) 16%,transparent),transparent 70%);pointer-events:none;z-index:-1}
+.app-head{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+.app-head img{width:72px;height:72px;border-radius:20px;box-shadow:0 12px 30px -10px var(--c1)}
+.num{font-size:12px;letter-spacing:.3em;color:var(--sub)}
+.app-head h3{font-size:clamp(20px,2.2vw,26px);line-height:1.3}
+.catch{font-size:clamp(30px,4.6vw,58px);line-height:1.25;font-weight:800;letter-spacing:.01em;background:linear-gradient(100deg,#fff 20%,var(--c1) 60%,var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:14px}
+.msg{color:var(--sub);font-size:clamp(15px,1.6vw,18px);margin-bottom:46px}
+.body{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.app:nth-of-type(even) .body .media{order:2}
+.app.land .body{grid-template-columns:1fr;gap:44px}
+.app.land .body .media{order:0!important}
+.app.land .body .txt{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.app.land .frame.l{width:min(980px,100%)}
+.media{position:relative;display:grid;place-items:center}
+.media::before{content:"";position:absolute;width:85%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--c1),transparent 66%);opacity:.32;filter:blur(40px);animation:pulse 6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.15);opacity:.45}}
+.frame{position:relative;border-radius:30px;overflow:hidden;background:#000;box-shadow:0 40px 100px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.09);transition:transform .7s cubic-bezier(.16,.84,.24,1)}
+.frame.p{width:min(320px,72vw);aspect-ratio:9/19.5}
+.frame.l{width:100%;aspect-ratio:1920/886;border-radius:24px}
+.frame:hover{transform:scale(1.025)}
+.frame video,.frame img{width:100%;height:100%;object-fit:cover}
+.frame .slides img{position:absolute;inset:0;opacity:0;animation:fade 16s infinite}
+.frame .slides img:nth-child(2){animation-delay:4s}.frame .slides img:nth-child(3){animation-delay:8s}.frame .slides img:nth-child(4){animation-delay:12s}
+@keyframes fade{0%{opacity:0;transform:scale(1.05)}4%,25%{opacity:1}29%{opacity:0;transform:scale(1)}100%{opacity:0}}
+.live{position:absolute;top:14px;left:14px;font-size:10px;letter-spacing:.2em;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);color:#fff;display:flex;align-items:center;gap:6px;z-index:2}
+.live::before{content:"";width:6px;height:6px;border-radius:50%;background:#ff4f6d;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+.fun{font-size:clamp(15px,1.5vw,17px);line-height:2;margin-bottom:28px}
+.can{list-style:none;display:grid;gap:10px;margin-bottom:26px}
+.can li{display:flex;gap:14px;align-items:flex-start;font-size:15px;padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);transition:border-color .3s,transform .3s}
+.can li:hover{border-color:color-mix(in srgb,var(--c1) 60%,transparent);transform:translateX(4px)}
+.can li b{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:11px;color:#0b0b14;background:linear-gradient(135deg,var(--c1),var(--c2));margin-top:2px}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.who span{font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c1) 45%,transparent);color:#e8e6f5}
+.who span::before{content:"✓ ";color:var(--c2)}
+.cta{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;font-weight:700;color:#0b0b14;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 14px 36px -12px var(--c1);transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+.cta svg{width:18px;height:18px}
+.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-110%);animation:shine 4s ease-in-out infinite}
+@keyframes shine{55%,100%{transform:translateX(110%)}}
+.cta:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 20px 44px -12px var(--c1)}
 .note{font-size:12px;color:var(--sub);margin-top:12px}
+.soonline{font-size:13px;margin-top:10px;color:var(--c2)}
+.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:46px 2px 10px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.gallery::-webkit-scrollbar{display:none}
+.gallery img{flex:none;scroll-snap-align:start;border-radius:20px;border:1px solid var(--line);transition:transform .4s,box-shadow .4s;cursor:zoom-in}
+.gallery.p img{width:200px}
+.gallery.l img{width:440px}
+.gallery img:hover{transform:translateY(-6px);box-shadow:0 20px 40px -14px var(--c1)}
 
-.phone-area{position:relative;display:grid;place-items:center}
-.glow{position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--c1),transparent 65%);opacity:.35;filter:blur(30px);animation:pulse 5s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(1.12);opacity:.5}}
-.phone{position:relative;width:min(300px,68vw);aspect-ratio:600/1300;border-radius:30px;transform:rotate(-3deg) perspective(900px) rotateY(8deg);transition:transform .6s;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.1)}
-.app:nth-of-type(even) .phone{transform:rotate(3deg) perspective(900px) rotateY(-8deg)}
-.phone:hover{transform:rotate(0) scale(1.04)}
-.screen{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#000}
-.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:fade 16s infinite}
-.screen img:nth-child(1){animation-delay:0s}.screen img:nth-child(2){animation-delay:4s}
-.screen img:nth-child(3){animation-delay:8s}.screen img:nth-child(4){animation-delay:12s}
-@keyframes fade{0%{opacity:0;transform:scale(1.06)}4%{opacity:1}25%{opacity:1}29%{opacity:0;transform:scale(1)}100%{opacity:0}}
-.island{position:absolute;top:22px;left:50%;width:30%;height:22px;margin-left:-15%;border-radius:20px;background:#000;z-index:2}
+/* 近日公開 */
+.soon{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding-bottom:40px}
+.scard{position:relative;border-radius:32px;padding:34px;background:var(--card);border:1px solid var(--line);overflow:hidden;display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center;transition:border-color .4s,transform .4s}
+.scard:hover{border-color:var(--c1);transform:translateY(-6px)}
+.scard::before{content:"";position:absolute;width:300px;height:300px;right:-80px;top:-80px;border-radius:50%;background:radial-gradient(circle,var(--c1),transparent 70%);opacity:.18}
+.scard .frame.p{width:150px;border-radius:22px}
+.badge{display:inline-block;font-size:10px;letter-spacing:.25em;padding:6px 12px;border-radius:999px;border:1px solid var(--c1);color:var(--c1);margin-bottom:14px;animation:blink 2.6s ease-in-out infinite}
+.scard .icon{width:48px;height:48px;border-radius:14px;margin-bottom:10px}
+.scard h3{font-size:22px;line-height:1.35}
+.scard .catch{font-size:clamp(20px,2.2vw,26px);margin:10px 0 14px}
+.scard ul{list-style:none;font-size:13.5px;color:#dcdaea;display:grid;gap:6px}
+.scard li::before{content:"・";color:var(--c2)}
 
-/* ---------- 近日公開 ---------- */
-.soon{padding:100px 0}
-.soon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
-.card{position:relative;border-radius:28px;padding:30px;background:rgba(255,255,255,.04);border:1px solid var(--line);overflow:hidden;transition:transform .4s,border-color .4s}
-.card:hover{transform:translateY(-6px);border-color:var(--c1)}
-.card .badge{position:absolute;top:22px;right:22px;font-size:11px;letter-spacing:.15em;padding:6px 12px;border-radius:999px;border:1px solid var(--c1);color:var(--c1);animation:blink 2.4s ease-in-out infinite}
-@keyframes blink{50%{opacity:.45}}
-.card .head{display:flex;gap:16px;align-items:center}
-.card .head img{width:72px;height:72px;border-radius:18px}
-.card h3{font-size:22px;line-height:1.35}
-.card .msg{margin:18px 0 18px;font-size:17px}
-.thumbs{display:flex;gap:10px}
-.thumbs img{width:calc(33% - 6px);border-radius:14px;filter:saturate(.9);border:1px solid var(--line)}
+/* 最後 */
+.end{text-align:center;padding:120px 0 70px}
+.end h2{font-size:clamp(26px,3.4vw,40px);margin-bottom:12px}
+.end p{color:var(--sub);margin-bottom:32px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.links a{padding:13px 24px;border-radius:999px;border:1px solid var(--line);background:var(--card);transition:all .3s}
+.links a:hover{border-color:#fff;transform:translateY(-3px)}
+footer{text-align:center;color:var(--sub);font-size:12px;padding:30px 0 60px;border-top:1px solid var(--line)}
 
-/* ---------- 最後 ---------- */
-.end{text-align:center;padding:90px 0 60px}
-.end h2{font-size:clamp(24px,3.2vw,36px);margin-bottom:24px}
-.links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.links a{padding:12px 22px;border-radius:999px;border:1px solid var(--line);color:var(--sub);transition:all .25s}
-.links a:hover{color:#fff;border-color:#fff;transform:translateY(-2px)}
-footer{text-align:center;color:var(--sub);font-size:12px;padding:30px 0 50px}
+/* 画像を大きく */
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);display:none;place-items:center;padding:4vh 4vw;cursor:zoom-out}
+.lightbox.on{display:grid;animation:fadein .3s}
+.lightbox img{max-height:92vh;max-width:92vw;border-radius:20px}
+@keyframes fadein{from{opacity:0}}
 
-@media (max-width:820px){
+@media (max-width:900px){
+ .app.land .body .txt{grid-template-columns:1fr;gap:0}
  nav{display:none}
- .app{grid-template-columns:1fr;gap:36px;padding:56px 0;text-align:center}
- .app:nth-of-type(even) .phone-area{order:0}
- .points{text-align:left}
- .track img{height:220px}
+ .hero .wrap{grid-template-columns:1fr}
+ .reel{height:440px;margin-top:20px}
+ .body{grid-template-columns:1fr;gap:40px}
+ .app:nth-of-type(even) .body .media{order:0}
+ .soon{grid-template-columns:1fr}
+ .scard{grid-template-columns:110px 1fr;padding:24px;gap:18px}
+ .scard .frame.p{width:110px}
+ .gallery.l img{width:300px}.gallery.p img{width:160px}
+ .app{padding:64px 0}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.screen img:first-child{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.frame .slides img:first-child{opacity:1}}
 </style>
 </head>
 <body>
 <div class="sky"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
-<div class="stars"></div>
+<div class="grain"></div>
 
 <header id="hd"><div class="wrap">
  <a class="logo" href="#top"><i></i>appguruguru</a>
- <nav><a href="#apps">アプリ</a><a href="#soon">近日公開</a><a href="#follow">お知らせ</a></nav>
+ <nav><a href="#apps">配信中</a><a href="#soon">近日公開</a><a href="#follow">お知らせ</a></nav>
 </div></header>
 
 <section class="hero" id="top"><div class="wrap">
- <h1 class="reveal"><em>少しだけ</em><em>気持ちが軽くなる、</em><br><span>小さなゲームと道具。</span></h1>
- <p class="reveal d1">個人で作っている iPhone アプリです。毎日のすきまに、ちょっとした楽しさを。</p>
- <div class="orbit reveal d2" id="orbit">
-  <div class="ring"></div>
-  <div class="core"><div><b>6</b>本 配信中</div></div>
+ <div>
+  <div class="eyebrow rv">iPhone Apps by appguruguru</div>
+  <h1 class="rv d1"><em>少しだけ</em><em>気持ちが軽くなる、</em><br><span class="grad">小さなゲームと道具。</span></h1>
+  <p class="rv d2">個人で作っている iPhone アプリです。通勤のすきまに、寝る前の数分に、家族とのひとときに。ちょっとした楽しさと便利さを届けます。</p>
+  <div class="stats rv d3"><div><b>6</b><span>配信中</span></div><div><b>2</b><span>近日公開</span></div><div><b>0円</b><span>から始められる</span></div></div>
+ </div>
+ <div class="reel rv d2" aria-hidden="true">
+  <div class="v r1"><video data-src="assets/v/neon/v.mp4" poster="assets/v/neon/poster.jpg" muted loop playsinline></video></div>
+  <div class="v r2"><video data-src="assets/v/matome/v.mp4" poster="assets/v/matome/poster.jpg" muted loop playsinline></video></div>
+  <div class="v r3"><video data-src="assets/v/nyoro/v.mp4" poster="assets/v/nyoro/poster.jpg" muted loop playsinline></video></div>
  </div>
 </div><div class="scroll">SCROLL</div></section>
 
-<div class="marquee"><div class="track" id="track"></div></div>
+<section class="index"><div class="wrap"><div class="chips" id="chips"></div></div></section>
 
-<section class="apps" id="apps"><div class="wrap">
- <h2 class="reveal">配信中のアプリ</h2>
- <p class="lead reveal d1">どれも無料で始められます。</p>
- <div id="list"></div>
-</div></section>
+<div class="sec-title" id="apps"><h2 class="rv">配信中のアプリ</h2><p class="rv d1">どれも無料で始められます。</p></div>
+<div id="list"></div>
 
-<section class="soon" id="soon"><div class="wrap">
- <h2 class="reveal">近日公開</h2>
- <p class="lead reveal d1">ただいま仕上げ中です。</p>
- <div class="soon-grid" id="soonList"></div>
-</div></section>
+<div class="sec-title" id="soon-t"><h2 class="rv">近日公開</h2><p class="rv d1">ただいま審査中です。もうすぐ App Store に並びます。</p></div>
+<section id="soon"><div class="wrap soon" id="soonList"></div></section>
 
 <section class="end" id="follow"><div class="wrap">
- <h2 class="reveal">新作とアップデートをお知らせしています</h2>
- <div class="links reveal d1">
-  <a href="https://x.com/appguruguru" target="_blank" rel="noopener">X @appguruguru</a>
-  <a href="https://note.com/appguruguru129" target="_blank" rel="noopener">note（開発のうら話）</a>
+ <h2 class="rv">新作とアップデートを、お知らせしています。</h2>
+ <p class="rv d1">開発のうら話も、ときどき書いています。</p>
+ <div class="links rv d2">
+  <a href="https://x.com/appguruguru" target="_blank" rel="noopener">X　@appguruguru</a>
+  <a href="https://note.com/appguruguru129" target="_blank" rel="noopener">note</a>
   <a href="https://yiu35321.github.io/appguruguru/">プライバシーポリシー・サポート</a>
  </div>
 </div></section>
-
 <footer>© 2026 appguruguru</footer>
 
+<div class="lightbox" id="lb"><img alt=""></div>
+
 <script>
+const AS="https://apps.apple.com/jp/app/id";
 const APPS=[
- {k:"neon",id:"6826786302",name:"ネオンコロニー",genre:"惑星開拓シミュレーション",c1:"#8f6bff",c2:"#38e8ff",
-  msg:"何もない場所からでも、灯りは増やせる。",
-  pts:["タップで建てて、荒れ地をネオンの街に","遠征と分かれ道の物語、全10章","昼と夜で変わる音楽と、毎日のボーナス"],note:"第3章まで無料・広告なし"},
- {k:"nyoro",id:"6826786839",name:"おうさま にょろ",genre:"へびゲーム",c1:"#ffb800",c2:"#ff5fa2",
-  msg:"画面の中でも、家族で同じものを見て笑える時間を。",
-  pts:["広告なし。たべて、のびて、いちばん長い王さまへ","同じ Wi-Fi なら家族8人まで、遠くの友だちとも","ぼうけん50面、毎日のカレンダー、ふしぎなたまご"],note:"無料で遊べます"},
- {k:"poipoi",id:"6832590994",name:"ポイポイ断捨離",genre:"ストレス発散ゲーム",c1:"#ff6b2c",c2:"#ffd23f",
-  msg:"ため込んだものは、一度ぜんぶ投げてしまえ。",
-  pts:["タップするだけで、窓の外へポイ！","壁にぶつければバラバラに大爆発","湯のみから銀河まで、111種類"],note:"広告なし・課金なし"},
- {k:"matome",id:"6832596733",name:"まとめ録音",genre:"文字起こし・AI要約",c1:"#3d8bff",c2:"#5ee7c7",
-  msg:"話すことに集中して。残すのはまかせて。",
-  pts:["録って止めるだけで、要約とやることリスト","文字起こしも要約も iPhone の中だけで","ボイスメモや通話の録音も取り込める"],note:"無料で始められます"},
- {k:"oni",id:"6825855292",name:"みんなで おにごっこ",genre:"家族で遊べるゲーム",c1:"#4cd964",c2:"#ff6a6a",
-  msg:"昔の遊びを、今のリビングで。",
-  pts:["こおりおに、だるまさんがころんだ","iPhone 2台で、家の中でも走り回れる","お題ルーレットと、ことばスタンプ"],note:"広告なし"},
- {k:"koala",id:"6843577411",name:"コアラの森",genre:"癒しの動物育成",c1:"#9ccc65",c2:"#f5d6a0",
-  msg:"休んでいても、ちゃんと育つ。",
-  pts:["寝る前や昼休みに、1〜3分","コアラたちにふれて、少しずつ仲良く","iCloud で、どの端末でも続きから"],note:"無料で遊べます"}
+ {k:"neon",id:"6826786302",icon:"assets/apps/neon/icon.jpg",name:"ネオンコロニー",genre:"惑星開拓・街づくり",c1:"#8f6bff",c2:"#38e8ff",o:"p",video:1,
+  catch:"何もない惑星に、灯りをともそう",msg:"何もない場所からでも、灯りは増やせる。",
+  fun:"暗い荒れ地に、ポッドがひとつ。建てるたびに灯りが増え、気づけば夜空にネオンが光る街になっています。少し開いて、建てて、閉じるだけでも前に進むので、すきま時間にほっとできます。",
+  can:["タップで建てると、荒れ地にネオンの灯りがひとつずつ増える","閉じていても街は育ち、開くたびに少し明るくなっている","住人を霧の向こうへ遠征に。分かれ道で運命を選ぶ","氷の下の海、空の都市、そして星の嵐へ。全10章の物語","昼と夜で、景色と音楽が変わる"],
+  who:["街づくり・箱庭が好き","「開くと進んでいる」放置ゲームが好き","夜景やネオンをながめたい"],note:"第1〜3章は無料。続きは完全版（買い切り）"},
+ {k:"nyoro",id:"6826786839",icon:"assets/apps/nyoro/icon.jpg",name:"おうさま にょろ",genre:"へびゲーム",c1:"#ffb800",c2:"#ff5fa2",o:"l",video:1,
+  catch:"めざせ、いちばん ながい おうさま！",msg:"画面の中でも、家族で同じものを見て笑える時間を。",
+  fun:"たべるたびに「ぱくぱく」とドレミが上がって、へびがぐんぐん長くなる。ほかのへびを自分の体にぶつけさせて逆転すると、思わず声が出ます。家族で「にげて〜！」「ナイス！」と笑い合えるゲームです。",
+  can:["ゆびでへびを動かして、たべて、どんどんのばす","同じ Wi-Fi なら家族や友だち8人まで、ネットなしで一緒に","スタンプを送りながら、みんなでボスたいじ","ぼうけん80面、ひみつの せかい、季節のおまつり","毎日のカレンダー。ぼうし・なかま・図鑑を集めて育てる"],
+  who:["家族で同じ画面を見て笑いたい","広告や知らない人とのやりとりがないゲームを選びたい","すき間の数分で気持ちよく遊びたい"],note:"広告なし・データを外に送りません"},
+ {k:"poipoi",id:"6832590994",icon:"assets/apps/poipoi/icon.jpg",name:"ポイポイ断捨離",genre:"ストレス発散ゲーム",c1:"#ff6b2c",c2:"#ffd23f",o:"p",video:1,
+  catch:"ため込んだもの、ぜんぶ投げろ。",msg:"ため込んだものは、一度ぜんぶ投げてしまえ。",
+  fun:"ヒビが走り、壁が崩れ、「ドッカーン！！」の文字と一緒に全部が吹き飛ぶ。その数秒で、胸のつかえがスッと抜けます。遊ぶほど強く、遠く、ばかばかしいほど派手になっていきます。",
+  can:["タップするだけで、窓の外へポイ！","壁にぶつけ続けると、壁ごと崩れて大爆発の連鎖","湯のみから車・山・星・銀河まで、宇宙の果てへ","飛ばした距離を毎日記録。「東京タワーを超えた！」","休んでも消えない、7日のボーナススタンプ"],
+  who:["イライラがたまっている","数十秒でスカッとしたい","画面の中だけでも部屋を一気に片づけたい"],note:"広告なし・課金なし・通信なし"},
+ {k:"matome",id:"6832596733",icon:"assets/apps/matome/icon.jpg",name:"まとめ録音",genre:"文字起こし・AI要約",c1:"#3d8bff",c2:"#5ee7c7",o:"p",video:1,
+  catch:"録って、止めるだけ。",msg:"話すことに集中して。残すのはまかせて。",
+  fun:"メモを取らなくていいので、目の前の話や相手に集中できます。止めた瞬間に要約とやることが並ぶので、「あとで聞き直してまとめなきゃ」という気がかりがなくなります。",
+  can:["録って止めるだけで、文字起こし・要約・要点・やること","ボイスメモや、iPhone の通話録音も共有から取り込める","YouTube や会議アプリの音も、そのまま録って要約","「予算はいくら？」と録音に質問すると、答えと発言の場所","文字起こしも要約も、すべて iPhone の中で。登録もいりません"],
+  who:["会議や打ち合わせが多い","講義やウェビナーの要点だけ残したい","大事な通話をあとで見返したい"],note:"要約・やること・質問は、Apple Intelligence に対応した iPhone（iPhone 15 Pro 以降）で使えます"},
+ {k:"oni",id:"6825855292",icon:"assets/apps/oni/icon.jpg",name:"みんなで おにごっこ",genre:"家族で遊べるゲーム",c1:"#4cd964",c2:"#ff6a6a",o:"l",video:1,
+  catch:"昔の遊びを、今のリビングで。",msg:"おにが近づくドキドキと、ギリギリの「セーフ！」。",
+  fun:"こおりおにで凍った仲間を助けに走ったり、「こっちだよ〜」とからかったり。昔の公園のおにごっこが、そのまま画面の中に。1回2分ほどなので、「もう1かい！」が止まりません。",
+  can:["どうぶつになって、見下ろし型のおにごっこ","こおりおに・だるまさんがころんだなど7つのルールと、ぼうけん50面","1台を2人で持っても、同じ Wi-Fi の2台でも","試合ごとに「お題」がルーレットで決まる","遊びながら送れる「ことばスタンプ」"],
+  who:["子どもと短い時間で盛り上がりたい","兄弟・いとこ・友だちと1台で遊びたい","昔あそびが好き"],note:"広告なし・データ収集なし"},
+ {k:"koala",id:"6843577411",icon:"assets/apps/koala/icon.jpg",name:"コアラの森",genre:"癒しの動物育成",c1:"#9ccc65",c2:"#f5d6a0",o:"p",video:0,
+  catch:"会いに帰りたくなる、自分だけの森。",msg:"休んでいても、ちゃんと育つ。",
+  fun:"絵本のような森で、コアラたちがのんびり食べて、眠って、寄り添っています。少し開くだけで、気持ちがほどけます。忙しい日でも、帰る場所がひとつあるような気持ちに。",
+  can:["森で暮らすコアラたちを、なでて、葉っぱをあげる","ふれあうたびに、少しずつ仲良くなっていく","閉じていた間も、森には葉っぱが集まっている","着せかえで、自分だけの森に","iCloud で、どの端末でも続きから"],
+  who:["毎日少しだけ、ほっとしたい","動物を育てたり眺めたりするのが好き","長くは遊べないけど、帰る場所がほしい"],note:"無料で遊べます",soon:"まもなく：雪の森、春の小川、コアラと遊ぶミニゲーム"}
 ];
 const SOON=[
- {k:"teiji",name:"定時で帰る",genre:"謎解き脱出ゲーム",c1:"#ffb347",c2:"#4fd1c5",msg:"罠だらけの毎日でも、ちゃんと定時で帰ろう。"},
- {k:"kudaranai",name:"大人のくだらないゲーム",genre:"バカゲー ミニゲーム集",c1:"#ff5ea8",c2:"#ffe14d",msg:"くだらないことで笑える余裕を、大人にも。"}
+ {k:"teiji",icon:"assets/apps/teiji/icon.jpg",name:"定時で帰る",genre:"謎解き脱出ゲーム",c1:"#ffb347",c2:"#4fd1c5",
+  catch:"定時で、帰らせてくれ。",pts:["50階のオフィスビルを、ひっかけを見抜いて1階まで","iPhone そのものがカギになる部屋（振る・逆さまにする…）","毎日1問の「今日の残業」とタイムカード"]},
+ {k:"kudaranai",icon:"assets/apps/kudaranai/icon.jpg",name:"大人のくだらないゲーム",genre:"バカゲー ミニゲーム集",c1:"#ff5ea8",c2:"#ffe14d",
+  catch:"くだらないことで笑える余裕を、大人にも。",pts:["会社員の「あるある」を題材に、10秒のミニゲームが30本","満員エレベーターに、役員のキリンを押し込む","失敗すると、ゲームごとに専用の「大惨事」"]}
 ];
-const P=k=>`assets/apps/${k}/`;
+const V=k=>`assets/v/${k}/`;
+const apple='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></svg>';
 
-// 軌道のアイコン
-const orbit=document.getElementById("orbit");
-APPS.forEach((a,i)=>{const d=document.createElement("a");d.className="planet";d.href="#"+a.k;
- d.style.setProperty("--a",(i*360/APPS.length)+"deg");d.innerHTML=`<img src="${P(a.k)}icon.jpg" alt="${a.name}">`;orbit.appendChild(d)});
+document.getElementById("chips").innerHTML=APPS.map(a=>`<a class="chip rv" href="#${a.k}" style="--c:${a.c1}"><img src="${a.icon}" alt="">${a.name}</a>`).join("")+
+ SOON.map(a=>`<a class="chip rv" href="#soon" style="--c:${a.c1}"><img src="${a.icon}" alt="">${a.name}<small>SOON</small></a>`).join("");
 
-// 流れるスクショ
-const shots=[...APPS,...SOON].flatMap(a=>[1,2].map(n=>`<img src="${P(a.k)}s${n}.jpg" alt="" loading="lazy">`)).join("");
-document.getElementById("track").innerHTML=shots+shots;
+const media=a=>a.video
+ ?`<div class="frame ${a.o}"><span class="live">PLAY</span><video data-src="${V(a.k)}v.mp4" poster="${V(a.k)}poster.jpg" muted loop playsinline></video></div>`
+ :`<div class="frame ${a.o}"><div class="slides">${[1,2,3,4].map(n=>`<img src="${V(a.k)}s${n}.jpg" alt="${a.name}の画面" loading="lazy">`).join("")}</div></div>`;
 
-// アプリ
-document.getElementById("list").innerHTML=APPS.map(a=>`
- <article class="app" id="${a.k}" style="--c1:${a.c1};--c2:${a.c2}">
-  <div class="text">
-   <div class="tag reveal"><img src="${P(a.k)}icon.jpg" alt="">${a.genre}</div>
-   <h3 class="reveal d1">${a.name}</h3>
-   <div class="msg reveal d1">${a.msg}</div>
-   <ul class="points">${a.pts.map((p,i)=>`<li class="reveal d${i+1}">${p}</li>`).join("")}</ul>
-   <a class="cta reveal d3" href="https://apps.apple.com/jp/app/id${a.id}" target="_blank" rel="noopener"> App Store で見る</a>
-   <div class="note reveal d3">${a.note}</div>
-  </div>
-  <div class="phone-area reveal d2"><div class="glow"></div>
-   <div class="phone"><div class="screen">${[1,2,3,4].map(n=>`<img src="${P(a.k)}s${n}.jpg" alt="${a.name}の画面" loading="lazy">`).join("")}</div></div>
-  </div>
- </article>`).join("");
+document.getElementById("list").innerHTML=APPS.map((a,i)=>`
+<section class="app ${a.o==="l"?"land":""}" id="${a.k}" style="--c1:${a.c1};--c2:${a.c2};--gx:${i%2?'25%':'75%'}"><div class="wrap">
+ <div class="app-head rv"><img src="${a.icon}" alt=""><div><div class="num">${String(i+1).padStart(2,"0")}　${a.genre}</div><h3>${a.name}</h3></div></div>
+ <div class="catch rv d1">${a.catch}</div>
+ <div class="msg rv d1">${a.msg}</div>
+ <div class="body">
+  <div class="media rv d2">${media(a)}</div>
+  <div class="txt"><div>
+   <p class="fun rv">${a.fun}</p>
+   <div class="who rv">${a.who.map(w=>`<span>${w}</span>`).join("")}</div></div><div>
+   <ul class="can">${a.can.map((c,j)=>`<li class="rv d${Math.min(j+1,4)}"><b>${j+1}</b>${c}</li>`).join("")}</ul>
+   <a class="cta rv" href="${AS}${a.id}" target="_blank" rel="noopener">${apple}App Store で見る</a>
+   <div class="note rv">${a.note}</div>
+   ${a.soon?`<div class="soonline rv">${a.soon}</div>`:""}
+  </div></div>
+ </div>
+ <div class="gallery ${a.o} rv">${[1,2,3,4].map(n=>`<img src="${V(a.k)}s${n}.jpg" alt="${a.name}の画面" loading="lazy">`).join("")}</div>
+</div></section>`).join("");
 
-// 近日公開
 document.getElementById("soonList").innerHTML=SOON.map((a,i)=>`
- <div class="card reveal d${i+1}" style="--c1:${a.c1};--c2:${a.c2}">
-  <span class="badge">COMING SOON</span>
-  <div class="head"><img src="${P(a.k)}icon.jpg" alt=""><div><div class="tag">${a.genre}</div><h3>${a.name}</h3></div></div>
-  <div class="msg">${a.msg}</div>
-  <div class="thumbs">${[1,2,3].map(n=>`<img src="${P(a.k)}s${n}.jpg" alt="" loading="lazy">`).join("")}</div>
+ <div class="scard rv d${i+1}" style="--c1:${a.c1};--c2:${a.c2}">
+  <div class="frame p"><video data-src="${V(a.k)}v.mp4" poster="${V(a.k)}poster.jpg" muted loop playsinline></video></div>
+  <div><span class="badge">COMING SOON</span><img class="icon" src="${a.icon}" alt=""><div class="num">${a.genre}</div><h3>${a.name}</h3>
+   <div class="catch" style="background:linear-gradient(100deg,#fff 20%,${a.c1} 60%,${a.c2});-webkit-background-clip:text;background-clip:text;color:transparent">${a.catch}</div>
+   <ul>${a.pts.map(p=>`<li>${p}</li>`).join("")}</ul></div>
  </div>`).join("");
 
-// スクロールで出てくる
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+// 出てくる動き
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+// 動画は見えているときだけ読み込んで再生
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+ if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!reduce)v.play().catch(()=>{})}else{v.pause()}}),{threshold:.25});
+document.querySelectorAll("video[data-src]").forEach(v=>{if(reduce)v.controls=true;vo.observe(v)});
 // ヘッダー
-const hd=document.getElementById("hd");addEventListener("scroll",()=>hd.classList.toggle("solid",scrollY>40),{passive:true});
+const hd=document.getElementById("hd");addEventListener("scroll",()=>hd.classList.toggle("solid",scrollY>30),{passive:true});
+// 画像を大きく
+const lb=document.getElementById("lb");
+document.querySelectorAll(".gallery img").forEach(im=>im.onclick=()=>{lb.querySelector("img").src=im.src;lb.classList.add("on")});
+lb.onclick=()=>lb.classList.remove("on");
 </script>
 </body>
 </html>
