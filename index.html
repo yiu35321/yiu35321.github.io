@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>appguruguru｜少しだけ気持ちが軽くなる、小さなゲームと道具</title>
-<meta name="description" content="個人で作っている iPhone アプリ。ネオンコロニー、おうさまにょろ、ポイポイ断捨離、まとめ録音、みんなでおにごっこ、コアラの森。">
+<meta name="description" content="個人で作っている iPhone アプリ。ネオンコロニー、おうさまにょろ、ポイポイ断捨離、まとめ録音、みんなでおにごっこ、コアラの森、定時で帰る。">
 <meta property="og:title" content="appguruguru｜少しだけ気持ちが軽くなる、小さなゲームと道具">
 <meta property="og:description" content="個人で作っている iPhone アプリの紹介ページです。">
 <meta property="og:image" content="https://yiu35321.github.io/assets/v/neon/s3.jpg">
@@ -132,7 +132,7 @@ nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
 .gallery img:hover{transform:translateY(-6px);box-shadow:0 20px 40px -14px var(--c1)}
 
 /* 近日公開 */
-.soon{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding-bottom:40px}
+.soon{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,580px));justify-content:center;gap:28px;padding-bottom:40px}
 .scard{position:relative;border-radius:32px;padding:34px;background:var(--card);border:1px solid var(--line);overflow:hidden;display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center;transition:border-color .4s,transform .4s}
 .scard:hover{border-color:var(--c1);transform:translateY(-6px)}
 .scard::before{content:"";position:absolute;width:300px;height:300px;right:-80px;top:-80px;border-radius:50%;background:radial-gradient(circle,var(--c1),transparent 70%);opacity:.18}
@@ -189,7 +189,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:30px 0 60px;bor
   <div class="eyebrow rv">iPhone Apps by appguruguru</div>
   <h1 class="rv d1"><em>少しだけ</em><em>気持ちが軽くなる、</em><br><span class="grad">小さなゲームと道具。</span></h1>
   <p class="rv d2">個人で作っている iPhone アプリです。通勤のすきまに、寝る前の数分に、家族とのひとときに。ちょっとした楽しさと便利さを届けます。</p>
-  <div class="stats rv d3"><div><b>6</b><span>配信中</span></div><div><b>2</b><span>近日公開</span></div><div><b>0円</b><span>から始められる</span></div></div>
+  <div class="stats rv d3"><div><b>7</b><span>配信中</span></div><div><b>1</b><span>近日公開</span></div><div><b>0円</b><span>から始められる</span></div></div>
  </div>
  <div class="reel rv d2" aria-hidden="true">
   <div class="v r1"><video data-src="assets/v/neon/v.mp4" poster="assets/v/neon/poster.jpg" muted loop playsinline></video></div>
@@ -251,11 +251,14 @@ const APPS=[
   catch:"会いに帰りたくなる、自分だけの森。",msg:"休んでいても、ちゃんと育つ。",
   fun:"絵本のような森で、コアラたちがのんびり食べて、眠って、寄り添っています。なでると毎回ちがう顔で喜んでくれて、少し開くだけで気持ちがほどけます。閉じていた間の森の様子が写真で届くので、「ただいま」と帰る場所ができたように感じられます。",
   can:["森で暮らすコアラたちを、なでる・くすぐる・好きな葉っぱをあげる","1匹ずつ顔も性格もちがう子たちと仲良くなり、いちばんの仲良しが会いに来てくれる","閉じていた間も森の毎日は続き、開くと「留守の間の写真」が届く","雪の森、ひと足早く春が来た小川や丘。場所ごとにちがう季節を歩ける","コアラと遊ぶミニゲーム（かくれんぼ・キャッチボール・葉っぱキャッチ）"],
-  who:["毎日少しだけ、ほっとしたい","動物を育てたり眺めたりするのが好き","長くは遊べないけど、帰る場所がほしい"],note:"無料で遊べます"}
+  who:["毎日少しだけ、ほっとしたい","動物を育てたり眺めたりするのが好き","長くは遊べないけど、帰る場所がほしい"],note:"無料で遊べます"},
+ {k:"teiji",id:"6842474799",icon:"assets/apps/teiji/icon.jpg",name:"定時で帰る",genre:"謎解き脱出ゲーム",c1:"#ffb347",c2:"#4fd1c5",o:"p",video:1,
+  catch:"定時で、帰らせてくれ。",msg:"罠だらけの毎日でも、ちゃんと定時で帰ろう。",
+  fun:"「そういうことか！」と、ひっかけに気づいた瞬間の気持ちよさ。1フロア1〜3分なので、すきま時間に1階ずつ進められます。暗い夜のビルの途中には、清掃のおばさんの飴や給湯室の猫のような、ちょっとほっとする場面もあります。",
+  can:["50階建てのオフィスビルを、ひっかけを見抜いて1階まで降りる","文字をさわる、待つ、振る、逆さまにする。iPhone そのものがカギになる部屋","ていねいな言葉で引きとめる総務システム〈SOUMU〉との、静かな攻防の物語","毎日1問の「今日の残業」と、はんこが貯まるタイムカード","全部出ると、出張先のビルを上る「出張編」（さらに50フロア）"],
+  who:["なかなか定時で帰れない、働く大人","脱出ゲームやひっかけ問題が好き","通勤や休けいの数分で頭を使いたい"],note:"無料で遊べます"}
 ];
 const SOON=[
- {k:"teiji",icon:"assets/apps/teiji/icon.jpg",name:"定時で帰る",genre:"謎解き脱出ゲーム",c1:"#ffb347",c2:"#4fd1c5",
-  catch:"定時で、帰らせてくれ。",pts:["50階のオフィスビルを、ひっかけを見抜いて1階まで","iPhone そのものがカギになる部屋（振る・逆さまにする…）","毎日1問の「今日の残業」とタイムカード"]},
  {k:"kudaranai",icon:"assets/apps/kudaranai/icon.jpg",name:"大人のくだらないゲーム",genre:"バカゲー ミニゲーム集",c1:"#ff5ea8",c2:"#ffe14d",
   catch:"くだらないことで笑える余裕を、大人にも。",pts:["会社員の「あるある」を題材に、10秒のミニゲームが30本","満員エレベーターに、役員のキリンを押し込む","失敗すると、ゲームごとに専用の「大惨事」"]}
 ];
