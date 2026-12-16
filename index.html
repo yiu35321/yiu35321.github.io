@@ -49,7 +49,7 @@ nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
 .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.25em;color:var(--sub);text-transform:uppercase}
 .eyebrow::before{content:"";width:28px;height:1px;background:var(--sub)}
-.hero h1{font-size:clamp(32px,4.4vw,60px);line-height:1.22;font-weight:800;letter-spacing:.01em;margin:22px 0 26px}
+.hero h1{font-size:clamp(40px,6vw,80px);line-height:1.22;font-weight:800;letter-spacing:.01em;margin:22px 0 26px}
 .hero h1 em{font-style:normal;display:inline-block;white-space:nowrap}
 .hero h1 .grad{white-space:nowrap}
 .grad{background:linear-gradient(90deg,#c3b5ff,#7ef1ff,#ff9ed1,#ffd873,#c3b5ff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 10s linear infinite}
@@ -81,8 +81,9 @@ nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
 .sec-title{text-align:center;padding:110px 0 20px}
 .sec-title h2{font-size:clamp(28px,3.8vw,44px);letter-spacing:.02em}
 .sec-title p{color:var(--sub);margin-top:8px}
-.app{padding:90px 0;position:relative}
-.app::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at var(--gx,75%) 40%,color-mix(in srgb,var(--c1) 16%,transparent),transparent 70%);pointer-events:none;z-index:-1}
+.app{padding:90px 0;position:relative;scroll-margin-top:56px}
+.app::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 45% at var(--gx,75%) 40%,color-mix(in srgb,var(--c1) 9%,transparent),transparent 70%);pointer-events:none;z-index:-1}
+.fun,.msg,.can li,.who,.note,.app-head h3{text-shadow:0 1px 10px rgba(0,0,0,.55)}
 .app-head{display:flex;align-items:center;gap:18px;margin-bottom:26px}
 .app-head img{width:72px;height:72px;border-radius:20px;box-shadow:0 12px 30px -10px var(--c1)}
 .num{font-size:12px;letter-spacing:.3em;color:var(--sub)}
@@ -114,9 +115,8 @@ nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
 .can li{display:flex;gap:14px;align-items:flex-start;font-size:15px;padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);transition:border-color .3s,transform .3s}
 .can li:hover{border-color:color-mix(in srgb,var(--c1) 60%,transparent);transform:translateX(4px)}
 .can li b{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:11px;color:#0b0b14;background:linear-gradient(135deg,var(--c1),var(--c2));margin-top:2px}
-.who{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
-.who span{font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c1) 45%,transparent);color:#e8e6f5}
-.who span::before{content:"✓ ";color:var(--c2)}
+.who{font-size:13px;color:var(--sub);margin-bottom:28px}
+
 .cta{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;font-weight:700;color:#0b0b14;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 14px 36px -12px var(--c1);transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden}
 .cta svg{width:18px;height:18px}
 .cta::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-110%);animation:shine 4s ease-in-out infinite}
@@ -127,8 +127,8 @@ nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
 .gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:46px 2px 10px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
 .gallery::-webkit-scrollbar{display:none}
 .gallery img{flex:none;scroll-snap-align:start;border-radius:20px;border:1px solid var(--line);transition:transform .4s,box-shadow .4s;cursor:zoom-in}
-.gallery.p img{width:200px}
-.gallery.l img{width:440px}
+.gallery.p img{width:200px;aspect-ratio:640/1387;object-fit:cover}
+.gallery.l img{width:440px;aspect-ratio:1200/553;object-fit:cover}
 .gallery img:hover{transform:translateY(-6px);box-shadow:0 20px 40px -14px var(--c1)}
 
 /* 近日公開 */
@@ -160,6 +160,12 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:30px 0 60px;bor
 @keyframes fadein{from{opacity:0}}
 
 @media (max-width:900px){
+ .blob{opacity:.12;filter:blur(70px)}
+ .media::before{opacity:.16}
+ .app::before{display:none}
+ .app{padding:48px 0}
+ .msg{margin-bottom:28px}
+ .gallery{padding-top:28px}
  .app.land .body .txt{grid-template-columns:1fr;gap:0}
  nav{display:none}
  .hero .wrap{grid-template-columns:1fr}
@@ -186,10 +192,8 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:30px 0 60px;bor
 
 <section class="hero" id="top"><div class="wrap">
  <div>
-  <div class="eyebrow rv">iPhone Apps by appguruguru</div>
-  <h1 class="rv d1"><em>少しだけ</em><em>気持ちが軽くなる、</em><br><span class="grad">小さなゲームと道具。</span></h1>
-  <p class="rv d2">個人で作っている iPhone アプリです。通勤のすきまに、寝る前の数分に、家族とのひとときに。ちょっとした楽しさと便利さを届けます。</p>
-  <div class="stats rv d3"><div><b>7</b><span>配信中</span></div><div><b>1</b><span>近日公開</span></div><div><b>0円</b><span>から始められる</span></div></div>
+    <h1 class="rv d1"><em>毎日に、</em><br><span class="grad">小さな楽しみを。</span></h1>
+  <p class="rv d2">ゲームも、便利な道具も。個人で iPhone アプリを作っています。通勤のすきまに、寝る前の数分に、家族とのひとときに。</p>
  </div>
  <div class="reel rv d2" aria-hidden="true">
   <div class="v r1"><video data-src="assets/v/neon/v.mp4" poster="assets/v/neon/poster.jpg" muted loop playsinline></video></div>
@@ -263,6 +267,7 @@ const SOON=[
   catch:"くだらないことで笑える余裕を、大人にも。",pts:["会社員の「あるある」を題材に、10秒のミニゲームが30本","満員エレベーターに、役員のキリンを押し込む","失敗すると、ゲームごとに専用の「大惨事」"]}
 ];
 const V=k=>`assets/v/${k}/`;
+const PICK={neon:[0,1,3],nyoro:[0,1,3],poipoi:[0,1,2],matome:[0,1,4],oni:[1,2,4],koala:[0,1,2],teiji:[0,1,3]};
 const apple='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></svg>';
 
 document.getElementById("chips").innerHTML=APPS.map(a=>`<a class="chip rv" href="#${a.k}" style="--c:${a.c1}"><img src="${a.icon}" alt="">${a.name}</a>`).join("")+
@@ -281,8 +286,8 @@ document.getElementById("list").innerHTML=APPS.map((a,i)=>`
   <div class="media rv d2">${media(a)}</div>
   <div class="txt"><div>
    <p class="fun rv">${a.fun}</p>
-   <div class="who rv">${a.who.map(w=>`<span>${w}</span>`).join("")}</div></div><div>
-   <ul class="can">${a.can.map((c,j)=>`<li class="rv d${Math.min(j+1,4)}"><b>${j+1}</b>${c}</li>`).join("")}</ul>
+   <div class="who rv">こんな人に：${a.who.join("／")}</div></div><div>
+   <ul class="can">${(PICK[a.k]||[0,1,2]).map(x=>a.can[x]).map((c,j)=>`<li class="rv d${Math.min(j+1,4)}"><b>${j+1}</b>${c}</li>`).join("")}</ul>
    <a class="cta rv" href="${AS}${a.id}" target="_blank" rel="noopener">${apple}App Store で見る</a>
    <div class="note rv">${a.note}</div>
    ${a.soon?`<div class="soonline rv">${a.soon}</div>`:""}
@@ -299,6 +304,8 @@ document.getElementById("soonList").innerHTML=SOON.map((a,i)=>`
    <ul>${a.pts.map(p=>`<li>${p}</li>`).join("")}</ul></div>
  </div>`).join("");
 
+// 直接リンク（#koala など）：中身を作ったあとで、その場所へ
+if(location.hash){const go=()=>{const t=document.querySelector(location.hash);if(t){t.querySelectorAll(".rv").forEach(e=>e.classList.add("on"));t.scrollIntoView({behavior:"instant",block:"start"})}};go();addEventListener("load",go);setTimeout(go,800)}
 // 出てくる動き
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
